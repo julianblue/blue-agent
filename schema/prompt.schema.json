@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prompt details, the block at the top of prompts/<name>.md",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "version", "status", "tags", "delivers", "use_when", "avoid_when"],
+  "properties": {
+    "name": {
+      "description": "Same as the file name. Follows the agent skill naming rules.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "description": {
+      "description": "What the prompt does, in one sentence.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "version": {
+      "description": "Goes up by at least 1 whenever the prompt text changes.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": { "enum": ["draft", "tested", "retired"] },
+    "tags": { "$ref": "#/$defs/texts" },
+    "inputs": {
+      "description": "Every {{placeholder}} in the prompt text, and what to put there.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "delivers": { "$ref": "#/$defs/texts" },
+    "use_when": { "type": "string", "minLength": 1 },
+    "avoid_when": { "type": "string", "minLength": 1 },
+    "score": {
+      "description": "Average over all runs of one prompt version. 10 is best; for cost, 10 is cheap.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "runs", "goal", "trust", "quality", "cost"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 1 },
+        "runs": { "type": "integer", "minimum": 1 },
+        "goal": { "$ref": "#/$defs/points" },
+        "trust": { "$ref": "#/$defs/points" },
+        "quality": { "$ref": "#/$defs/points" },
+        "cost": { "$ref": "#/$defs/points" }
+      }
+    },
+    "lessons": {
+      "description": "General lessons from runs that are not in the prompt text yet.",
+      "$ref": "#/$defs/texts"
+    }
+  },
+  "$defs": {
+    "points": { "type": "number", "minimum": 1, "maximum": 10 },
+    "texts": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+  }
+}

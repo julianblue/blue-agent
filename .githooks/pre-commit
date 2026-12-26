@@ -1,0 +1,3 @@
+#!/bin/sh
+# Turn on once per clone: git config core.hooksPath .githooks
+exec uv run --quiet scripts/prompts.py check --base HEAD --require-blocked-words
