@@ -5,6 +5,7 @@ Prompts for AI agents, each with what it delivers and how well it worked.
 <!-- prompts:start -->
 | Prompt | What it does | Status | Score | Runs |
 |---|---|---|---|---|
+| [agent-friction-audit](prompts/agent-friction-audit.md) | Have an agent run a repo's setup, lint, type checks and tests, then rank every friction point by time lost. | tested | 8.2 | 1 |
 | [regression-guardrails](prompts/regression-guardrails.md) | Study a repo's past bugs and add cheap CI checks that would have stopped them. | tested | 5.5 | 1 |
 <!-- prompts:end -->
 
